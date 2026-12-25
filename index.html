@@ -1296,61 +1296,84 @@
   .tech-tab-ico svg{width:16px; height:16px;}
 }
 
-/* ---------- Casos: misma grilla para las tres tarjetas, todo arranca a la misma altura ---------- */
+/* ---------- Casos compactos: todo el caso entra de un vistazo ---------- */
 .cases-slider .case-bg-lamartina, .cases-slider .case-bg-mundonuevo, .cases-slider .case-bg-tmroldan{background-position:center;}
-.cases-slider .case-logo-title{display:flex; align-items:flex-end; height:64px;}
-.cases-slider .case-logo--wide{height:46px;}
-.cases-slider .case-logo--tall{height:64px;}
-.cases-slider .case-study-head--photo::before{background:linear-gradient(0deg, rgba(34,57,71,.94) 0%, rgba(34,57,71,.55) 34%, rgba(34,57,71,0) 68%);}
-.cases-slider .case-study-head--photo{display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; justify-content:flex-end; gap:12px;}
-.cases-slider .case-study-sector{line-height:1.3;}
-.cases.slider-track > .case-study .case-study-story{align-items:stretch;}
+.cases-slider .case-logo-title{display:flex; align-items:flex-end; height:52px;}
+.cases-slider .case-logo--wide{height:36px;}
+.cases-slider .case-logo--tall{height:52px;}
+.cases-slider .case-study-head--photo::before{background:linear-gradient(0deg, rgba(34,57,71,.94) 0%, rgba(34,57,71,.55) 40%, rgba(34,57,71,0) 80%);}
+.cases-slider .case-study-head--photo{display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; justify-content:flex-end; gap:8px; min-height:0;}
+.cases-slider .case-study-sector{font-size:11px; letter-spacing:.06em; line-height:1.3;}
 .cases.slider-track > .case-study{min-width:0;}
-.cases-slider .case-study-quote{display:flex; flex-direction:column; margin:0; padding:24px 36px 26px 80px;}
-.cases-slider .case-study-quote::before{font-size:84px; top:14px; left:30px; opacity:.16;}
-.cases-slider .case-study-quote p{font-size:17px; line-height:1.5; font-weight:600;}
-.cases-slider .case-study-quote cite{margin-top:auto; padding-top:12px;}
-.cases-slider .case-link{margin:0; display:flex; align-items:center; min-height:56px; padding:0 36px; border-top:0;}
-.cases-slider .case-study-beat p{font-size:15px; line-height:1.6;}
+.cases-slider .case-study-beat p{font-size:14px; line-height:1.55;}
+.cases-slider .case-study-beat-label{display:block; margin:0 0 8px; line-height:1.4;}
+.cases-slider .case-study-quote{display:flex; flex-direction:column; margin:0; padding:16px 28px 16px 64px;}
+.cases-slider .case-study-quote::before{font-size:64px; top:12px; left:24px; opacity:.16;}
+.cases-slider .case-study-quote-label{display:none;}
+.cases-slider .case-study-quote p{font-size:15px; line-height:1.5; font-weight:600;}
+.cases-slider .case-study-quote cite{margin-top:auto; padding-top:8px; font-size:13px;}
+.cases-slider .case-link{margin:0; min-height:46px; padding:0 28px; border-top:0; font-size:13.5px;}
+.case-tabs{display:none;}
+.case-panels{display:contents;}
+.cases-slider .slider-nav{margin-top:20px;}
+@media(min-width:901px){
+  .cases.slider-track > .case-study .case-study-story{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; padding:24px 28px; align-items:stretch;}
+  .cases.slider-track > .case-study .case-study-beat{display:block; padding:0 20px;}
+  .cases.slider-track > .case-study .case-study-beat:first-child{padding-left:0;}
+  .cases.slider-track > .case-study .case-study-beat:last-child{padding-right:0;}
+  .cases-slider .case-study-beat ~ .case-study-beat{border-left:1px solid var(--color-line);}
+}
 @supports(grid-template-rows:subgrid){
   .cases.slider-track{display:grid; grid-auto-flow:column; grid-auto-columns:var(--slide-w); column-gap:var(--slider-gap);}
-  .cases.slider-track > .case-study{display:grid; row-gap:0;}
+  .cases.slider-track > .case-study{display:grid; row-gap:0; grid-template-rows:subgrid;}
 }
 @media(min-width:901px){
-  .cases-slider .case-study-head--photo{padding:30px 32px;}
-  .cases.slider-track > .case-study .case-study-story{padding:14px 36px; gap:0;}
-  .cases-slider .case-study-beat{grid-template-columns:104px 1fr; gap:24px; padding:20px 0; align-items:start;}
-  .cases-slider .case-study-beat ~ .case-study-beat{border-top:1px solid var(--color-line);}
-  .cases-slider .case-study-beat-label{line-height:24px;}
+  .cases-slider .case-study-head--photo{padding:22px 24px;}
+  .cases.slider-track > .case-study{grid-template-columns:260px 1fr;}
   @supports(grid-template-rows:subgrid){
-    .cases.slider-track{grid-template-rows:repeat(3,auto) auto auto;}
-    .cases.slider-track > .case-study{grid-row:1 / span 5; grid-template-rows:subgrid; grid-template-columns:34% 1fr;}
-    .cases-slider .case-study-head--photo{grid-row:1 / span 5;}
-    .cases.slider-track > .case-study .case-study-story{grid-row:1 / span 3; display:grid; grid-template-rows:subgrid; grid-template-columns:1fr;}
-    .cases-slider .case-study-quote{grid-row:4;}
-    .cases-slider .case-link{grid-row:5;}
+    .cases.slider-track{grid-template-rows:auto auto auto;}
+    .cases.slider-track > .case-study{grid-row:1 / span 3;}
+    .cases-slider .case-study-head--photo{grid-row:1 / span 3;}
+  }
+}
+/* Con ancho suficiente, el link comparte la línea con la firma del testimonio */
+@media(min-width:1100px){
+  .cases-slider .case-link{grid-row:2; align-self:end; justify-self:end; min-height:0; padding:0 28px 16px; background:none; position:relative;}
+  .cases-slider .case-link:hover{background:none;}
+  @supports(grid-template-rows:subgrid){
+    .cases.slider-track{grid-template-rows:auto auto;}
+    .cases.slider-track > .case-study, .cases-slider .case-study-head--photo{grid-row:1 / span 2;}
   }
 }
 @media(max-width:900px){
-  .cases-slider .case-study-head--photo{flex:0 0 auto; height:clamp(230px,38vw,300px); min-height:0; padding:22px;}
-  .cases.slider-track > .case-study .case-study-story{display:flex; flex-direction:column; gap:0; padding:6px 22px;}
-  .cases.slider-track > .case-study .case-study-beat{flex:1 1 auto; padding:18px 0;}
-  .cases-slider .case-study-beat ~ .case-study-beat{border-top:1px solid var(--color-line);}
-  .cases-slider .case-study-beat-label{margin-bottom:8px;}
-  .cases-slider .case-study-quote{padding:20px 22px 22px 56px;}
-  .cases-slider .case-study-quote::before{font-size:64px; top:12px; left:18px;}
-  .cases-slider .case-study-quote p{font-size:16px;}
+  .cases-slider .case-study-head--photo{flex:0 0 auto; height:150px; padding:18px 22px;}
+  .cases-slider .case-study-quote{padding:16px 22px 16px 54px;}
+  .cases-slider .case-study-quote::before{left:16px;}
   .cases-slider .case-link{padding:0 22px;}
-  .cases-slider .case-logo-title{height:54px;}
-  .cases-slider .case-logo--wide{height:38px;}
-  .cases-slider .case-logo--tall{height:54px;}
   @supports(grid-template-rows:subgrid){
-    .cases.slider-track{grid-template-rows:auto 1fr auto auto;}
-    .cases.slider-track > .case-study{grid-row:1 / span 4; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr);}
+    .cases.slider-track{grid-template-rows:repeat(4,auto);}
+    .cases.slider-track > .case-study{grid-row:1 / span 4; grid-template-columns:minmax(0,1fr);}
   }
 }
-
-@media(max-width:480px){ .cases-slider .case-study-sector{font-size:11px; letter-spacing:.06em;} }
+/* Tablet y celular: Problema, Solución y Resultado en pestañas (sin JS quedan apilados) */
+@media(max-width:900px){
+  .cases.slider-track > .case-study .case-study-story{display:flex; flex-direction:column; align-items:stretch; gap:14px; padding:0 20px 18px;}
+  .cases-slider .case-tabs{display:grid; grid-template-columns:repeat(3,1fr); margin:0 -20px; border-bottom:1px solid var(--color-line);}
+  .case-tabs button{min-height:46px; padding:0 4px; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; cursor:pointer; font-family:var(--font-display); font-size:12.5px; font-weight:600; color:var(--color-muted);}
+  .case-tabs button[aria-pressed="true"]{color:var(--color-primary); border-bottom-color:var(--color-primary);}
+  .case-tabs button:focus-visible{outline:2px solid var(--color-primary); outline-offset:-4px;}
+  .case-panels{display:grid;}
+  .cases.slider-track > .case-study .has-tabs .case-study-beat{grid-area:1 / 1; visibility:hidden; opacity:0; transition:opacity .25s ease;}
+  .cases.slider-track > .case-study .has-tabs .case-study-beat.is-on{visibility:visible; opacity:1;}
+  .has-tabs .case-study-beat-label{display:none !important;}
+}
+@media(max-width:760px){
+  .cases-slider .case-study-head--photo{height:132px; padding:16px 20px;}
+  .cases-slider .case-study-quote{padding:14px 20px 14px 48px;}
+  .cases-slider .case-study-quote::before{font-size:54px; left:14px;}
+  .cases-slider .case-study-quote p{font-size:14px;}
+  .cases-slider .case-link{padding:0 20px;}
+}
 
 /* Con "reducir movimiento": mismo criterio que el flujo animado; siguen los trazos y fundidos suaves, se quitan flotación, giros y zoom */
 @media(prefers-reduced-motion:reduce){
@@ -2175,6 +2198,32 @@
     track.addEventListener('click', e => { if(suppress){ e.preventDefault(); e.stopPropagation(); } }, true);
     update();
     window.addEventListener('load', update);
+  });
+  // Casos en celular: Problema, Solución y Resultado como pestañas dentro de cada tarjeta
+  document.querySelectorAll('.cases-slider .case-study-story').forEach(story => {
+    const beats = [...story.querySelectorAll('.case-study-beat')];
+    const bar = document.createElement('div');
+    bar.className = 'case-tabs';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Partes del caso');
+    const show = k => beats.forEach((b, i) => {
+      b.classList.toggle('is-on', i === k);
+      bar.children[i].setAttribute('aria-pressed', i === k);
+    });
+    beats.forEach((b, i) => {
+      const t = document.createElement('button');
+      t.type = 'button';
+      t.textContent = b.querySelector('.case-study-beat-label').textContent;
+      t.addEventListener('click', () => show(i));
+      bar.append(t);
+    });
+    story.querySelectorAll('.case-study-arrow').forEach(a => a.remove());
+    const box = document.createElement('div');
+    box.className = 'case-panels';
+    box.append(...beats);
+    story.append(bar, box);
+    story.classList.add('has-tabs');
+    show(0);
   });
   // Escenas de los problemas: se animan solo mientras están en pantalla
   (function(){
